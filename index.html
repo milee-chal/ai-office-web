@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#111111" />
+    <title>AI 비서실 · 피클 + 메타 유즈</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- 로그인 게이트 -->
+      <section id="login-view" class="login">
+        <div class="login-card">
+          <div class="brand">🏢 AI OFFICE</div>
+          <h1>AI 비서실</h1>
+          <p class="muted">
+            피클 AI와 메타 유즈가 같은 방에서 말하고,<br />
+            자동 회의(4·6·8턴)까지 이어서 진행해요.
+          </p>
+          <div id="gsi-button" class="gsi"></div>
+          <p id="login-message" class="message" role="status"></p>
+          <p class="hint">허용된 Google 계정만 들어올 수 있어요.</p>
+        </div>
+      </section>
+
+      <!-- 앱 -->
+      <section id="app-view" class="app" hidden>
+        <header class="topbar">
+          <div class="brand-small">🏢 AI 비서실</div>
+          <div class="who">
+            <span id="user-email" class="email"></span>
+            <button id="logout" class="ghost small" type="button">나가기</button>
+          </div>
+        </header>
+
+        <nav class="tabs" role="tablist">
+          <button class="tab active" data-tab="orders" role="tab" aria-selected="true">
+            비서실 지시
+          </button>
+          <button class="tab" data-tab="room" role="tab" aria-selected="false">
+            에이전트 채팅방
+          </button>
+        </nav>
+
+        <!-- 탭 1: 비서실 지시 -->
+        <main id="tab-orders" class="panel orders" role="tabpanel">
+          <div class="card">
+            <p class="card-title">대상 선택</p>
+            <div class="segmented" id="target-select" role="group" aria-label="대상 선택">
+              <button class="seg active" data-target="muse" type="button">메타 유즈</button>
+              <button class="seg" data-target="pickle" type="button">피클 AI</button>
+            </div>
+            <p class="card-title">1회 질문</p>
+            <textarea
+              id="order-input"
+              rows="3"
+              placeholder="예: 학부모 상담 안내 문구를 3줄로 다듬어 줘"
+            ></textarea>
+            <button id="order-send" class="primary" type="button">지시 보내기</button>
+            <p class="status" id="order-status" role="status"></p>
+          </div>
+          <div id="answers" class="answers"></div>
+        </main>
+
+        <!-- 탭 2: 에이전트 채팅방 -->
+        <main id="tab-room" class="panel room" role="tabpanel" hidden>
+          <div class="card room-toolbar">
+            <div class="toggle" id="mode-toggle" role="group" aria-label="답변 방식">
+              <button class="mode active" data-mode="single" type="button">💬 1회 질문</button>
+              <button class="mode" data-mode="meeting" type="button">🤝 자동 회의</button>
+            </div>
+            <div class="turns" id="turn-pills" role="group" aria-label="회의 턴 수" hidden>
+              <button class="pill active" data-turns="4" type="button">4턴</button>
+              <button class="pill" data-turns="6" type="button">6턴</button>
+              <button class="pill" data-turns="8" type="button">8턴</button>
+            </div>
+            <p class="hint" id="mode-hint">한 번 묻고 한 번 답해요.</p>
+            <div class="room-actions">
+              <button id="tidy" class="ghost small" type="button">정리</button>
+              <button id="undo" class="ghost small" type="button" hidden>되돌리기</button>
+            </div>
+          </div>
+
+          <div id="chat" class="chat" aria-live="polite"></div>
+
+          <form id="room-form" class="composer">
+            <textarea
+              id="room-input"
+              rows="1"
+              placeholder="질문을 입력하세요"
+              aria-label="메시지"
+            ></textarea>
+            <button class="primary" type="submit">보내기</button>
+          </form>
+          <p class="status" id="room-status" role="status"></p>
+        </main>
+      </section>
+    </div>
+
+    <script src="./config.js"></script>
+    <script src="./app.js"></script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+  </body>
+</html>
